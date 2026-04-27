@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gulf Trade Hub — Steel Distribution UAE & GCC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f0e0c;
+      --sand:    #f5f0e8;
+      --warm:    #ede6d6;
+      --rust:    #b8460b;
+      --gold:    #c9a84c;
+      --steel:   #4a5568;
+      --mid:     #7a6e5e;
+      --white:   #fdfcf9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--ink);
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar-right { display: flex; gap: 24px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid #e8e2d8;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 26px; height: 26px; fill: var(--gold); }
+    .logo-text {
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .nav-links {
+      display: flex; list-style: none; gap: 36px; align-items: center;
+    }
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--steel);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rust); }
+    .nav-cta {
+      background: var(--rust);
+      color: white !important;
+      padding: 10px 22px;
+      letter-spacing: 0.1em !important;
+      font-size: 11px !important;
+    }
+    .nav-cta:hover { background: #9a3809; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      background: var(--ink);
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: -1px; bottom: 0;
+      width: 60px;
+      background: var(--ink);
+      clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    }
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 600;
+      color: var(--sand);
+      line-height: 1.08;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.65);
+      max-width: 440px;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      background: var(--rust);
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #9a3809; transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(245,240,232,0.3);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--gold); }
+
+    .hero-right {
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-inner {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, transparent 40%, rgba(15,14,12,0.08) 100%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 28px,
+          rgba(0,0,0,0.025) 28px,
+          rgba(0,0,0,0.025) 29px
+        );
+    }
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 48px;
+    }
+    .hero-stat-stack {
+      display: flex; flex-direction: column; gap: 16px; width: 100%;
+    }
+    .hero-stat-card {
+      background: white;
+      padding: 20px 28px;
+      border-left: 3px solid var(--rust);
+      display: flex; align-items: center; gap: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transform: translateX(0);
+      animation: slideIn 0.6s ease both;
+    }
+    .hero-stat-card:nth-child(2) { animation-delay: 0.1s; margin-left: 32px; }
+    .hero-stat-card:nth-child(3) { animation-delay: 0.2s; margin-left: 64px; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: var(--mid); letter-spacing: 0.04em; }
+
+    .hero-badge {
+      position: absolute;
+      top: 48px; right: 48px;
+      background: var(--ink);
+      color: var(--gold);
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin 20s linear infinite;
+    }
+    .hero-badge-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 700; line-height: 1;
+    }
+    .hero-badge-text { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(201,168,76,0.7); }
+    @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+    .hero-badge::before {
+      content: '';
+      position: absolute; inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.4);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--rust);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      padding: 0 40px;
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      color: rgba(255,255,255,0.4);
+      padding: 0 4px;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 48px; }
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--rust);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 3.5vw, 52px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--sand); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-left {}
+    .about-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--steel);
+      margin: 28px 0 40px;
+    }
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .value-chip {
+      background: white;
+      padding: 14px 18px;
+      border-top: 2px solid var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .about-right {
+      position: relative;
+    }
+    .about-img-mock {
+      background: var(--ink);
+      aspect-ratio: 4/5;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-pattern {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 70%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent, transparent 20px,
+          rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 21px
+        );
+    }
+    .about-img-text {
+      position: absolute;
+      inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px;
+    }
+    .about-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 96px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      position: absolute;
+      bottom: 20px; right: 20px;
+    }
+    .about-since {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .about-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      color: white;
+      line-height: 1.2;
+    }
+    .about-floating {
+      position: absolute;
+      top: -20px; right: -20px;
+      background: var(--rust);
+      color: white;
+      padding: 20px 24px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .about-floating strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--white); }
+    .products-head {
+      max-width: 1200px; margin: 0 auto 56px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .products-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .product-card {
+      background: var(--warm);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.3s;
+    }
+    .product-card:hover { background: var(--ink); }
+    .product-card:hover .prod-name,
+    .product-card:hover .prod-items li { color: white; }
+    .product-card:hover .prod-num { color: rgba(255,255,255,0.08); }
+    .product-card:hover .prod-icon { background: var(--rust); }
+    .product-card:hover .prod-link { color: var(--gold); }
+    .prod-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px;
+      font-weight: 700;
+      color: rgba(15,14,12,0.05);
+      position: absolute;
+      top: 10px; right: 20px;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .prod-icon {
+      width: 44px; height: 44px;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: background 0.3s;
+    }
+    .prod-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+    .prod-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 18px;
+      transition: color 0.3s;
+    }
+    .prod-items {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 28px;
+    }
+    .prod-items li {
+      font-size: 13px;
+      color: var(--steel);
+      padding-left: 14px;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .prod-items li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--rust);
+      font-size: 10px;
+    }
+    .prod-link {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.3s;
+    }
+
+    /* Services row */
+    .services-row {
+      max-width: 1200px; margin: 40px auto 0;
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .svc-item {
+      padding: 32px 28px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .svc-item:last-child { border-right: none; }
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .svc-title {
+      font-size: 14px;
+      color: white;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .svc-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+    /* ── GLOBAL PRESENCE ── */
+    .presence {
+      background: var(--ink);
+      color: white;
+      padding: 96px 48px;
+    }
+    .presence-inner { max-width: 1200px; margin: 0 auto; }
+    .presence-head { margin-bottom: 64px; }
+    .presence-head .section-tag::before { background: var(--gold); }
+    .presence-head .section-tag { color: var(--gold); }
+    .presence-head .section-title { color: white; }
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .region-card {
+      background: rgba(255,255,255,0.04);
+      padding: 36px 32px;
+      border-top: 2px solid rgba(255,255,255,0.1);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .region-card:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+    }
+    .region-flag { font-size: 28px; margin-bottom: 16px; }
+    .region-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .region-cities {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+
+    /* ── WHY US ── */
+    .whyus { background: var(--sand); }
+    .whyus-inner { max-width: 1200px; margin: 0 auto; }
+    .whyus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 48px;
+    }
+    .reason {
+      display: flex; gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid #e0d8cc;
+    }
+    .reason-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: rgba(15,14,12,0.08);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 48px;
+    }
+    .reason-body {}
+    .reason-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .reason-text { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0908;
+      color: rgba(255,255,255,0.5);
+      padding: 64px 48px 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px; margin: 0 auto;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand {}
+    .footer-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .footer-logo-sub { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-blurb { font-size: 13px; line-height: 1.8; max-width: 280px; }
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col li a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 28px;
+      font-size: 12px;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 28px; }
+      .hero-left::after { display: none; }
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      .about-grid, .whyus-grid { grid-template-columns: 1fr; gap: 40px; }
+      .products-grid, .regions-grid { grid-template-columns: 1fr; gap: 2px; }
+      .services-row { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .topbar { padding: 8px 24px; font-size: 10px; }
+      .topbar-right { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>📞 For Enquiries: <a href="tel:+97143204758">+971 4 320 4758</a></span>
+    <div class="topbar-right">
+      <span>UAE · GCC · East Africa</span>
+      <span>Est. 2012</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 6h18v2H3V6zm2 4h14v2H5v-2zm-2 4h18v2H3v-2zm2 4h14v2H5v-2z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Gulf Trade Hub</span>
+        <span class="logo-sub">Steel Distribution</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="#presence">Global Reach</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <div class="hero-tag">Premier Steel Distributor — UAE</div>
+      <h1>Built on<br><em>Steel,</em><br>Driven by Trust</h1>
+      <p class="hero-desc">From Dubai's trading heart, Gulf Trade Hub delivers premium steel products across the UAE, GCC, and East Africa — with reliability that industry leaders depend on.</p>
+      <div class="hero-actions">
+        <a href="product.html" class="btn-primary">Explore Products</a>
+        <a href="about.html" class="btn-ghost">Our Story →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-inner"></div>
+      <div class="hero-badge">
+        <div class="hero-badge-inner">12+</div>
+        <div class="hero-badge-text">Years<br>of Trust</div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stat-stack">
+          <div class="hero-stat-card">
+            <div>
+              <div class="stat-num">20K+</div>
+              <div class="stat-label">Metric Tons Annual Volume</div>
+            </div>
+          </div>
+          <div class="hero-stat-card">
+            <div>
+              <div class="stat-num">2,000+</div>
+              <div class="stat-label">Active Clients Served</div>
+            </div>
+          </div>
+          <div class="hero-stat-card">
+            <div>
+              <div class="stat-num">50K sqft</div>
+              <div class="stat-label">Warehousing Capacity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">MS Sheets <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">GI Pipes & Tubes <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Structural Steel <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Coils & Flats <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Beams & Channels <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Chequered Plates <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">GCC Distribution <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">East Africa Supply <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">MS Sheets <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">GI Pipes & Tubes <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Structural Steel <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Coils & Flats <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Beams & Channels <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Chequered Plates <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">GCC Distribution <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">East Africa Supply <span class="marquee-dot">·</span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title">A Legacy Forged in the Heart of the Gulf</h2>
+        <p class="about-body">Founded in 2012, Gulf Trade Hub was built on a simple promise — deliver premium steel with uncompromising reliability. Today, we are one of the most trusted steel trading companies operating across the UAE, GCC, and East African corridors, serving over 2,000 active clients from our strategically located warehouses.</p>
+        <div class="about-values">
+          <div class="value-chip">Integrity & Ethics</div>
+          <div class="value-chip">Financial Discipline</div>
+          <div class="value-chip">Client-First Approach</div>
+          <div class="value-chip">Sustainable Growth</div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-img-mock">
+          <div class="about-img-pattern"></div>
+          <div class="about-img-text">
+            <div class="about-since">Since 2012</div>
+            <div class="about-tagline">Strength in every<br>shipment.</div>
+          </div>
+          <div class="about-year">12</div>
+        </div>
+        <div class="about-floating">
+          <strong>UAE</strong>
+          Dubai · Sharjah<br>Abu Dhabi · Ajman
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="products-head">
+      <div>
+        <div class="section-tag">What We Supply</div>
+        <h2 class="section-title">Product Portfolio</h2>
+      </div>
+      <a href="product.html" class="btn-primary" style="white-space:nowrap;">View All Products</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="prod-num">01</div>
+        <div class="prod-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="2"/><rect x="2" y="12" width="20" height="2"/><rect x="2" y="16" width="20" height="2"/></svg>
+        </div>
+        <div class="prod-name">Sheets & Coils</div>
+        <ul class="prod-items">
+          <li>MS / GI Sheets</li>
+          <li>Chequered Sheets</li>
+          <li>Coils (China, AGIS)</li>
+        </ul>
+        <a href="product.html" class="prod-link">View Products →</a>
+      </div>
+      <div class="product-card">
+        <div class="prod-num">02</div>
+        <div class="prod-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h4m8 0h4M12 4v4m0 8v4"/></svg>
+        </div>
+        <div class="prod-name">Pipes & Tubes</div>
+        <ul class="prod-items">
+          <li>MS / GI Pipes</li>
+          <li>MS / GI Tubes</li>
+          <li>Various Grades</li>
+        </ul>
+        <a href="product.html" class="prod-link">View Products →</a>
+      </div>
+      <div class="product-card">
+        <div class="prod-num">03</div>
+        <div class="prod-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6l8-2 8 2v12l-8 2-8-2V6z"/></svg>
+        </div>
+        <div class="prod-name">Structural Steel</div>
+        <ul class="prod-items">
+          <li>Beams</li>
+          <li>Angles & Channels</li>
+          <li>Flat Bars</li>
+        </ul>
+        <a href="product.html" class="prod-link">View Products →</a>
+      </div>
+    </div>
+    <div class="services-row">
+      <div class="svc-item">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Global Procurement</div>
+        <div class="svc-desc">Sourcing from trusted international mills and suppliers.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Warehousing & Logistics</div>
+        <div class="svc-desc">50,000 sqft across three strategic UAE locations.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Cutting & Sizing</div>
+        <div class="svc-desc">Material processing tailored to project specifications.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Technical Advisory</div>
+        <div class="svc-desc">Expert insights and market intelligence for buyers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL PRESENCE -->
+  <section class="presence" id="presence" style="padding:96px 48px;">
+    <div class="presence-inner">
+      <div class="presence-head">
+        <div class="section-tag">Our Reach</div>
+        <h2 class="section-title">Global Presence,<br>Regional Expertise</h2>
+      </div>
+      <div class="regions-grid">
+        <div class="region-card">
+          <div class="region-flag">🇦🇪</div>
+          <div class="region-name">United Arab Emirates</div>
+          <div class="region-cities">Dubai · Sharjah · Abu Dhabi<br>Ajman · Fujairah</div>
+        </div>
+        <div class="region-card">
+          <div class="region-flag">🌍</div>
+          <div class="region-name">GCC Region</div>
+          <div class="region-cities">Saudi Arabia · Qatar<br>Kuwait · Bahrain · Oman</div>
+        </div>
+        <div class="region-card">
+          <div class="region-flag">🌐</div>
+          <div class="region-name">East Africa</div>
+          <div class="region-cities">Kenya · Tanzania · Ethiopia<br>Uganda · Rwanda</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="whyus" id="why">
+    <div class="whyus-inner">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">The Gulf Trade Hub<br>Difference</h2>
+      <div class="whyus-grid">
+        <div>
+          <div class="reason">
+            <div class="reason-num">01</div>
+            <div class="reason-body">
+              <div class="reason-title">Immediate Availability</div>
+              <div class="reason-text">Ready-stock for spot orders and long-term project supply — no waiting, no delays.</div>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-num">02</div>
+            <div class="reason-body">
+              <div class="reason-title">Strategic Warehousing</div>
+              <div class="reason-text">Three UAE locations ensure fast delivery anywhere in the region.</div>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-num">03</div>
+            <div class="reason-body">
+              <div class="reason-title">Trusted Supplier Network</div>
+              <div class="reason-text">We work with verified mills from China, India, and regional markets.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="reason">
+            <div class="reason-num">04</div>
+            <div class="reason-body">
+              <div class="reason-title">Operational Excellence</div>
+              <div class="reason-text">Precision inventory management and logistics for on-time delivery every time.</div>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-num">05</div>
+            <div class="reason-body">
+              <div class="reason-title">12+ Years of Expertise</div>
+              <div class="reason-text">Over a decade of deep market knowledge across the UAE and GCC steel sector.</div>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-num">06</div>
+            <div class="reason-body">
+              <div class="reason-title">Client-First Philosophy</div>
+              <div class="reason-text">From inquiry to delivery, every touchpoint is designed around your success.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-name">Gulf Trade Hub</div>
+        <div class="footer-logo-sub">Steel Distribution</div>
+        <div class="footer-blurb">Your premier partner for steel distribution across the UAE, GCC, and East Africa. Quality, reliability, and trust since 2012.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="product.html">Products</a></li>
+          <li><a href="#presence">Global Reach</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="product.html">Sheets & Coils</a></li>
+          <li><a href="product.html">Pipes & Tubes</a></li>
+          <li><a href="product.html">Structural Steel</a></li>
+          <li><a href="product.html">All Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+97143204758">+971 4 320 4758</a></li>
+          <li><a href="mailto:info@gulftradehub.com">info@gulftradehub.com</a></li>
+          <li><a href="#">Dubai, UAE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 Gulf Trade Hub. All rights reserved.</div>
+      <div><span>Quality</span> · <span>Reliability</span> · <span>Trust</span></div>
+    </div>
+  </footer>
+
+</body>
+</html>
